@@ -1,17 +1,19 @@
 import React from "react";
 
-type InputProps = {
+interface InputProps {
   label?: string;
   placeholder?: string;
+  type?: string;
   value?: string;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   error?: string;
   isActive?: boolean;
-};
+}
 
 export const Input: React.FC<InputProps> = ({
   label,
   placeholder,
+  type = "text",
   value,
   onChange,
   error,
@@ -21,7 +23,7 @@ export const Input: React.FC<InputProps> = ({
     <div className="flex flex-col w-full max-w-md">
       {label && <label className="text-sm text-gray-700 mb-1">{label}</label>}
       <input
-        type="text"
+        type={type}
         value={value}
         onChange={onChange}
         placeholder={placeholder}

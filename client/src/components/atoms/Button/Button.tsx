@@ -2,16 +2,18 @@ import React from "react";
 
 type ButtonVariant = "primary" | "secondary" | "outline";
 
-type ButtonProps = {
+interface ButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
+  type?: "button" | "submit" | "reset";
   variant?: ButtonVariant;
   fullWidth?: boolean;
-};
+}
 
 export const Button: React.FC<ButtonProps> = ({
   children,
   onClick,
+  type = "button",
   variant = "primary",
   fullWidth,
 }) => {
@@ -27,6 +29,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <button
+      type={type}
       onClick={onClick}
       className={`${baseClasses} ${variants[variant]} ${
         fullWidth ? "w-full" : ""
