@@ -2,6 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthTemplate } from "../../templates/AuthTemplate/AuthTemplate";
 import { LoginForm } from "../../organisms/LoginForm/LoginForm";
+import { login } from "../../../services/auth";
 
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -10,9 +11,14 @@ export const LoginPage: React.FC = () => {
     try {
       await login(email, password);
       navigate("/movies");
-    } catch (error) {
-      console.error(error);
-      alert("Invalid credentials");
+    } catch (error: any) {
+      if (error.response) {
+        alert(error.response.data.message || "Login failed");
+      } else if (error.request) {
+        alert("No response from server. Please try again later.");
+      } else {
+        alert("Unexpected error occurred. Please try again.");
+      }
     }
   };
 
