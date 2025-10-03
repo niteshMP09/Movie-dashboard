@@ -1,24 +1,39 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { deleteMovie, getMovies } from "../../../services/movies";
 import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
+import { logout } from "../../../services/auth";
 import { MovieList } from "../../organisms/MovieList/MovieList";
 
 export const MovieListPage: React.FC = () => {
-  const [movies, setMovies] = useState([
-    { id: "1", title: "Inception", year: 2010, posterUrl: "/inception.jpg" },
-    {
-      id: "2",
-      title: "Interstellar",
-      year: 2014,
-      posterUrl: "/interstellar.jpg",
-    },
-  ]);
+  const [movies, setMovies] = useState<any[]>([]);
+  const navigate = useNavigate();
 
-  const handleEdit = (id: string) => console.log("Edit movie", id);
-  const handleDelete = (id: string) =>
-    setMovies((prev) => prev.filter((m) => m.id !== id));
+  useEffect(() => {
+    const fetchMovies = async () => {
+      try {
+        const data = await getMovies();
+        setMovies(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchMovies();
+  }, []);
+
+  const handleEdit = (id: string) => navigate(`/movies/${id}/edit`);
+  const handleDelete = async (id: string) => {
+    await deleteMovie(Number(id));
+    setMovies((prev) => prev.filter((m) => m.id !== Number(id)));
+  };
 
   return (
-    <DashboardTemplate onLogout={() => console.log("logout")}>
+    <DashboardTemplate
+      onLogout={() => {
+        logout();
+        navigate("/");
+      }}
+    >
       <MovieList movies={movies} onEdit={handleEdit} onDelete={handleDelete} />
     </DashboardTemplate>
   );

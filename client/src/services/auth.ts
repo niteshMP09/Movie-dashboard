@@ -1,0 +1,16 @@
+import api from "./api";
+
+export const login = async (email: string, password: string) => {
+  const { data } = await api.post("/auth/login", { email, password });
+  localStorage.setItem("token", data.access_token); // store JWT
+  return data;
+};
+
+export const register = async (email: string, password: string) => {
+  const { data } = await api.post("/auth/register", { email, password });
+  return data;
+};
+
+export const logout = () => {
+  localStorage.removeItem("token");
+};
