@@ -1,11 +1,11 @@
-import api from "./api";
+import apiClient from "./apiClient.ts";
 
 export const getMovies = async () => {
-  const { data } = await api.get("/movies");
+  const { data } = await apiClient.get("/movies");
   return data;
 };
 export const getMovieById = async (id: number) => {
-  const { data } = await api.get(`/movies/${id}`);
+  const { data } = await apiClient.get(`/movies/${id}`);
   return data;
 };
 
@@ -19,7 +19,7 @@ export const createMovie = async (
   formData.append("publishingYear", publishingYear.toString());
   formData.append("poster", poster);
 
-  const { data } = await api.post("/movies", formData, {
+  const { data } = await apiClient.post("/movies", formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
 
@@ -27,13 +27,13 @@ export const createMovie = async (
 };
 
 export const updateMovie = async (id: number, formData: FormData) => {
-  const { data } = await api.put(`/movies/${id}`, formData, {
+  const { data } = await apiClient.put(`/movies/${id}`, formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
   return data;
 };
 
 export const deleteMovie = async (id: number) => {
-  const { data } = await api.delete(`/movies/${id}`);
+  const { data } = await apiClient.delete(`/movies/${id}`);
   return data;
 };
