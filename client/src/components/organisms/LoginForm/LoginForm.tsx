@@ -1,5 +1,5 @@
-import { Typography } from "../../atoms/Typography/Typography";
-import { AuthForm } from "../../molecules/AuthForm/AuthForm";
+import { Typography } from "@/components/atoms";
+import { AuthForm } from "@/components/molecules";
 
 interface LoginFormProps {
   onLogin: (email: string, password: string) => void;

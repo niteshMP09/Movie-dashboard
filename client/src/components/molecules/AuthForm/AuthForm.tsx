@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { FormField } from "../FormField/FormField";
-import { Checkbox } from "../../atoms/Checkbox/Checkbox";
-import { Button } from "../../atoms/Button/Button";
+import { FormField } from "../FormField";
+import { Button, Checkbox } from "@/components/atoms";
 
 interface AuthFormProps {
   onSubmit: (email: string, password: string) => void;

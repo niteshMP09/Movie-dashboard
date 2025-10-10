@@ -1,7 +1,6 @@
+import { Button, Input } from "@/components/atoms";
+import { FormField } from "@/components/molecules";
 import React, { useState } from "react";
-import { FormField } from "../../molecules/FormField/FormField";
-import { Button } from "../../atoms/Button/Button";
-import { Input } from "../../atoms/Input/Input";
 
 interface MovieFormProps {
   initialTitle?: string;

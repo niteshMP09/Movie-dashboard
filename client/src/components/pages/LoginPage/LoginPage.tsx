@@ -1,8 +1,7 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
-import { AuthTemplate } from "../../templates/AuthTemplate/AuthTemplate";
-import { LoginForm } from "../../organisms/LoginForm/LoginForm";
-import { authApi } from "../../../services";
+import { AuthTemplate } from "@/components/templates";
+import { authApi } from "@/services";
+import { LoginForm } from "@/components/organisms";
 
 export function LoginPage() {
   const navigate = useNavigate();

@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { MovieForm } from "@/components/organisms";
+import { DashboardTemplate } from "@/components/templates";
+import { movieApi } from "@/services";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { movieApi } from "../../../services/movieApi";
-import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
-import { MovieForm } from "../../organisms/MovieForm/MovieForm";
 
 export function MovieEditPage() {
   const { id } = useParams<{ id: string }>();

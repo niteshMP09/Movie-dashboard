@@ -1,5 +1,4 @@
-import { Typography } from "../../atoms/Typography/Typography";
-import { Button } from "../../atoms/Button/Button";
+import { Button, Typography } from "@/components/atoms";
 import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {

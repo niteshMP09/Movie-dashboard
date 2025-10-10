@@ -1,4 +1,4 @@
-import { MovieCard } from "../../molecules/MovieCard/MovieCard";
+import { MovieCard } from "@/components/molecules";
 
 interface Movie {
   id: string;

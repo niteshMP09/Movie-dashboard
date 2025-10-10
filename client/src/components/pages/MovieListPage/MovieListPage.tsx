@@ -1,8 +1,8 @@
+import { MovieList } from "@/components/organisms";
+import { DashboardTemplate } from "@/components/templates";
+import { authApi, movieApi } from "@/services";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
-import { MovieList } from "../../organisms/MovieList/MovieList";
-import { authApi, movieApi } from "../../../services";
 
 export function MovieListPage() {
   const [movies, setMovies] = useState<any[]>([]);

@@ -1,6 +1,5 @@
+import { Input, Typography } from "@/components/atoms";
 import React from "react";
-import { Typography } from "../../atoms/Typography/Typography";
-import { Input } from "../../atoms/Input/Input";
 
 interface FormFieldProps {
   label: string;
