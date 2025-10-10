@@ -1,4 +1,3 @@
-import React from "react";
 import { Typography } from "../../atoms/Typography/Typography";
 import { Button } from "../../atoms/Button/Button";
 import { useNavigate } from "react-router-dom";
@@ -7,7 +6,7 @@ interface HeaderProps {
   onLogout: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onLogout }) => {
+export function Header({ onLogout }: HeaderProps) {
   const navigate = useNavigate();
 
   return (
@@ -23,4 +22,4 @@ export const Header: React.FC<HeaderProps> = ({ onLogout }) => {
       </div>
     </header>
   );
-};
+}

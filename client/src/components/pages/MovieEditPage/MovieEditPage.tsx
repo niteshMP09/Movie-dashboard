@@ -4,7 +4,7 @@ import { movieApi } from "../../../services/movieApi";
 import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
 import { MovieForm } from "../../organisms/MovieForm/MovieForm";
 
-export const MovieEditPage: React.FC = () => {
+export function MovieEditPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
@@ -62,4 +62,4 @@ export const MovieEditPage: React.FC = () => {
       />
     </DashboardTemplate>
   );
-};
+}

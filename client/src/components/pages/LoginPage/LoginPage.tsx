@@ -4,7 +4,7 @@ import { AuthTemplate } from "../../templates/AuthTemplate/AuthTemplate";
 import { LoginForm } from "../../organisms/LoginForm/LoginForm";
 import { authApi } from "../../../services";
 
-export const LoginPage: React.FC = () => {
+export function LoginPage() {
   const navigate = useNavigate();
 
   const handleLogin = async (email: string, password: string) => {
@@ -27,4 +27,4 @@ export const LoginPage: React.FC = () => {
       <LoginForm onLogin={handleLogin} />
     </AuthTemplate>
   );
-};
+}

@@ -1,8 +1,10 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { LoginPage } from "./components/pages/LoginPage/LoginPage";
-import { MovieListPage } from "./components/pages/MovieListPage/MovieListPage";
-import { MovieCreatePage } from "./components/pages/MovieCreatePage/MovieCreatePage";
-import { MovieEditPage } from "./components/pages/MovieEditPage/MovieEditPage";
+import {
+  LoginPage,
+  MovieCreatePage,
+  MovieEditPage,
+  MovieListPage,
+} from "./components";
 
 function App() {
   return (

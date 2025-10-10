@@ -6,14 +6,14 @@ interface DashboardTemplateProps {
   onLogout: () => void;
 }
 
-export const DashboardTemplate: React.FC<DashboardTemplateProps> = ({
+export function DashboardTemplate({
   children,
   onLogout,
-}) => {
+}: DashboardTemplateProps) {
   return (
     <div className="min-h-screen flex flex-col bg-[#011d2f]">
       <Header onLogout={onLogout} />
       <main className="flex-1 p-6">{children}</main>
     </div>
   );
-};
+}

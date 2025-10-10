@@ -1,4 +1,3 @@
-import React from "react";
 import { MovieCard } from "../../molecules/MovieCard/MovieCard";
 
 interface Movie {
@@ -14,11 +13,7 @@ interface MovieListProps {
   onDelete: (id: string) => void;
 }
 
-export const MovieList: React.FC<MovieListProps> = ({
-  movies,
-  onEdit,
-  onDelete,
-}) => {
+export function MovieList({ movies, onEdit, onDelete }: MovieListProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
       {movies.map((movie) => (
@@ -33,4 +28,4 @@ export const MovieList: React.FC<MovieListProps> = ({
       ))}
     </div>
   );
-};
+}

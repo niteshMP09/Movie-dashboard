@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
 import { movieApi } from "../../../services";
-import { Input } from "../../atoms/Input/Input"; // adjust path
+import { Input } from "../../atoms/Input/Input";
 import { FormField } from "../../molecules/FormField/FormField";
 import { Button } from "../../atoms/Button/Button";
 
-export const MovieCreatePage: React.FC = () => {
+export function MovieCreatePage() {
   const navigate = useNavigate();
   const [title, setTitle] = useState("");
   const [year, setYear] = useState("");
@@ -88,4 +88,4 @@ export const MovieCreatePage: React.FC = () => {
       </div>
     </DashboardTemplate>
   );
-};
+}

@@ -10,12 +10,12 @@ interface MovieFormProps {
   onSubmit: (title: string, year: number, poster: File | null) => void;
 }
 
-export const MovieForm: React.FC<MovieFormProps> = ({
+export function MovieForm({
   initialTitle = "",
   initialYear,
   initialPoster,
   onSubmit,
-}) => {
+}: MovieFormProps) {
   const [title, setTitle] = useState(initialTitle);
   const [year, setYear] = useState(initialYear?.toString() || "");
   const [poster, setPoster] = useState<File | null>(null);
@@ -54,4 +54,4 @@ export const MovieForm: React.FC<MovieFormProps> = ({
       </Button>
     </form>
   );
-};
+}

@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
 import { MovieList } from "../../organisms/MovieList/MovieList";
 import { authApi, movieApi } from "../../../services";
 
-export const MovieListPage: React.FC = () => {
+export function MovieListPage() {
   const [movies, setMovies] = useState<any[]>([]);
   const navigate = useNavigate();
 
@@ -12,7 +12,6 @@ export const MovieListPage: React.FC = () => {
     const fetchMovies = async () => {
       try {
         const data = await movieApi.getMovies();
-
         setMovies(data);
       } catch (err) {
         console.error(err);
@@ -37,4 +36,4 @@ export const MovieListPage: React.FC = () => {
       <MovieList movies={movies} onEdit={handleEdit} onDelete={handleDelete} />
     </DashboardTemplate>
   );
-};
+}
