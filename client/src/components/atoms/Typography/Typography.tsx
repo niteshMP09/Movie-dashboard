@@ -6,11 +6,11 @@ interface TypographyProps {
   className?: string;
 }
 
-export const Typography: React.FC<TypographyProps> = ({
+export function Typography({
   variant = "body",
   children,
   className = "",
-}) => {
+}: TypographyProps) {
   const styles: Record<string, string> = {
     h1: "text-3xl font-bold text-white",
     h2: "text-2xl font-semibold text-white",
@@ -26,4 +26,4 @@ export const Typography: React.FC<TypographyProps> = ({
       {children}
     </Component>
   );
-};
+}

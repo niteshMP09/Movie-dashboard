@@ -7,12 +7,7 @@ interface CheckboxProps {
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-export const Checkbox: React.FC<CheckboxProps> = ({
-  id,
-  label,
-  checked,
-  onChange,
-}) => {
+export function Checkbox({ id, label, checked, onChange }: CheckboxProps) {
   return (
     <div className="flex items-center gap-2 text-sm text-gray-300">
       <input
@@ -25,4 +20,4 @@ export const Checkbox: React.FC<CheckboxProps> = ({
       <label htmlFor={id}>{label}</label>
     </div>
   );
-};
+}
