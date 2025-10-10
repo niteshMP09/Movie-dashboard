@@ -7,7 +7,7 @@ interface AuthFormProps {
   onSubmit: (email: string, password: string) => void;
 }
 
-export const AuthForm: React.FC<AuthFormProps> = ({ onSubmit }) => {
+export function AuthForm({ onSubmit }: AuthFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(false);
@@ -47,4 +47,4 @@ export const AuthForm: React.FC<AuthFormProps> = ({ onSubmit }) => {
       </Button>
     </form>
   );
-};
+}

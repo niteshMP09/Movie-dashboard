@@ -10,13 +10,13 @@ interface MovieCardProps {
   onDelete?: () => void;
 }
 
-export const MovieCard: React.FC<MovieCardProps> = ({
+export function MovieCard({
   title,
   year,
   posterUrl,
   onEdit,
   onDelete,
-}) => {
+}: MovieCardProps) {
   return (
     <div className="bg-[#034358] rounded-lg shadow-md overflow-hidden flex flex-col">
       <img src={posterUrl} alt={title} className="h-48 w-full object-cover" />
@@ -34,4 +34,4 @@ export const MovieCard: React.FC<MovieCardProps> = ({
       </div>
     </div>
   );
-};
+}
