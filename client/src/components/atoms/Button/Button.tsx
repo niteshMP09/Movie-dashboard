@@ -8,15 +8,17 @@ interface ButtonProps {
   type?: "button" | "submit" | "reset";
   variant?: ButtonVariant;
   fullWidth?: boolean;
+  className?: string;
 }
 
-export const Button: React.FC<ButtonProps> = ({
+export function Button({
   children,
   onClick,
   type = "button",
   variant = "primary",
   fullWidth,
-}) => {
+  className = "",
+}: ButtonProps) {
   const baseClasses =
     "rounded-md px-6 py-2 font-semibold transition focus:outline-none";
 
@@ -33,9 +35,9 @@ export const Button: React.FC<ButtonProps> = ({
       onClick={onClick}
       className={`${baseClasses} ${variants[variant]} ${
         fullWidth ? "w-full" : ""
-      }`}
+      } ${className}`}
     >
       {children}
     </button>
   );
-};
+}

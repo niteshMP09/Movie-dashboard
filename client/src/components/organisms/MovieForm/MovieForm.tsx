@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FormField } from "../../molecules/FormField/FormField";
 import { Button } from "../../atoms/Button/Button";
+import { Input } from "../../atoms/Input/Input";
 
 interface MovieFormProps {
   initialTitle?: string;
@@ -41,16 +42,10 @@ export const MovieForm: React.FC<MovieFormProps> = ({
 
       <div>
         <label className="text-sm text-white">Poster</label>
-        <input
+        <Input
+          label="Poster"
           type="file"
-          accept="image/*"
           onChange={(e) => setPoster(e.target.files?.[0] || null)}
-          className="mt-2 block w-full text-sm text-gray-300
-            file:mr-4 file:py-2 file:px-4
-            file:rounded-md file:border-0
-            file:text-sm file:font-semibold
-            file:bg-emerald-500 file:text-white
-            hover:file:bg-emerald-600"
         />
       </div>
 

@@ -2,6 +2,9 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
 import { movieApi } from "../../../services";
+import { Input } from "../../atoms/Input/Input"; // adjust path
+import { FormField } from "../../molecules/FormField/FormField";
+import { Button } from "../../atoms/Button/Button";
 
 export const MovieCreatePage: React.FC = () => {
   const navigate = useNavigate();
@@ -9,14 +12,31 @@ export const MovieCreatePage: React.FC = () => {
   const [year, setYear] = useState("");
   const [poster, setPoster] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
+  const [errors, setErrors] = useState<{
+    title?: string;
+    year?: string;
+    poster?: string;
+  }>({});
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!poster) return alert("Please select a poster image");
 
+    // Simple validation
+    const newErrors: typeof errors = {};
+    if (!title) newErrors.title = "Title is required";
+    if (!year) newErrors.year = "Year is required";
+    if (!poster) newErrors.poster = "Poster is required";
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    setErrors({});
     setLoading(true);
+
     try {
-      const movie = await movieApi.createMovie(title, Number(year), poster);
+      const movie = await movieApi.createMovie(title, Number(year), poster!);
       console.log("Movie created:", movie);
       navigate("/movies");
     } catch (err) {
@@ -34,39 +54,36 @@ export const MovieCreatePage: React.FC = () => {
         navigate("/");
       }}
     >
-      <div className="max-w-md mx-auto mt-10 p-6 bg-white rounded shadow">
-        <h2 className="text-xl font-bold mb-4">Create Movie</h2>
+      <div className="max-w-md mx-auto mt-10 p-6 bg-[#0f2027] rounded shadow">
+        <h2 className="text-xl font-bold mb-4 text-white">Create Movie</h2>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <input
-            type="text"
-            placeholder="Title"
+          <FormField
+            label="Title"
+            placeholder="Enter movie title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            required
-            className="border p-2 rounded"
+            error={errors.title}
           />
-          <input
+          <FormField
+            label="Publishing Year"
+            placeholder="Enter year"
             type="number"
-            placeholder="Publishing Year"
             value={year}
             onChange={(e) => setYear(e.target.value)}
-            required
-            className="border p-2 rounded"
+            error={errors.year}
           />
-          <input
+          <Input
+            label="Poster"
             type="file"
-            accept="image/*"
             onChange={(e) => setPoster(e.target.files?.[0] || null)}
-            required
-            className="border p-2 rounded"
+            error={errors.poster}
           />
-          <button
+          <Button
             type="submit"
-            disabled={loading}
-            className="bg-blue-600 text-white p-2 rounded"
+            className="bg-blue-600 text-white p-2 rounded mt-2"
           >
             {loading ? "Uploading..." : "Create Movie"}
-          </button>
+          </Button>
         </form>
       </div>
     </DashboardTemplate>
