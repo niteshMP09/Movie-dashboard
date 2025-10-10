@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { deleteMovie, getMovies } from "../../../services/movies";
 import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
-import { logout } from "../../../services/auth";
 import { MovieList } from "../../organisms/MovieList/MovieList";
+import { authApi } from "../../../services";
 
 export const MovieListPage: React.FC = () => {
   const [movies, setMovies] = useState<any[]>([]);
@@ -30,7 +30,7 @@ export const MovieListPage: React.FC = () => {
   return (
     <DashboardTemplate
       onLogout={() => {
-        logout();
+        authApi.logout();
         navigate("/");
       }}
     >
