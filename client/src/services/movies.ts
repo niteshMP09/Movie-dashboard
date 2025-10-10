@@ -4,6 +4,10 @@ export const getMovies = async () => {
   const { data } = await api.get("/movies");
   return data;
 };
+export const getMovieById = async (id: number) => {
+  const { data } = await api.get(`/movies/${id}`);
+  return data;
+};
 
 export const createMovie = async (
   title: string,
@@ -22,21 +26,10 @@ export const createMovie = async (
   return data;
 };
 
-export const updateMovie = async (
-  id: number,
-  title: string,
-  publishingYear: number,
-  poster?: File
-) => {
-  const formData = new FormData();
-  formData.append("title", title);
-  formData.append("publishingYear", publishingYear.toString());
-  if (poster) formData.append("poster", poster);
-
+export const updateMovie = async (id: number, formData: FormData) => {
   const { data } = await api.put(`/movies/${id}`, formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
-
   return data;
 };
 

@@ -15,7 +15,7 @@ export class MovieService {
     return movies.map((m) => ({
       ...m,
       posterUrl: m.poster ? `http://localhost:3000${m.poster}` : undefined,
-      year: m.publishingYear, // map publishingYear to year for frontend
+      year: m.publishingYear,
     }));
   }
   findOne(id: number) {

@@ -63,8 +63,33 @@ export class MovieController {
 
   @UseGuards(JwtAuthGuard)
   @Put(':id')
-  update(@Param('id') id: string, @Body() updateMovieDto: UpdateMovieDto) {
-    return this.movieService.update(+id, updateMovieDto);
+  @UseInterceptors(
+    FileInterceptor('poster', {
+      storage: diskStorage({
+        destination: './uploads/movies',
+        filename: (req, file, callback) => {
+          const uniqueSuffix =
+            Date.now() + '-' + Math.round(Math.random() * 1e9);
+          const ext = extname(file.originalname);
+          callback(null, `${file.fieldname}-${uniqueSuffix}${ext}`);
+        },
+      }),
+    }),
+  )
+  async update(
+    @Param('id') id: string,
+    @UploadedFile() file: Express.Multer.File,
+    @Body() updateMovieDto: UpdateMovieDto,
+  ) {
+    const posterPath = file ? `/uploads/movies/${file.filename}` : undefined;
+
+    const dataToUpdate = {
+      ...updateMovieDto,
+      publishingYear: Number(updateMovieDto.publishingYear),
+      ...(posterPath && { poster: posterPath }),
+    };
+
+    return this.movieService.update(+id, dataToUpdate);
   }
 
   @UseGuards(JwtAuthGuard)
