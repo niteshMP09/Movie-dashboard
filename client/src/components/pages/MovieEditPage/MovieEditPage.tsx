@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { getMovieById, updateMovie } from "../../../services/movies";
+import { movieApi } from "../../../services/movieApi";
 import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
 import { MovieForm } from "../../organisms/MovieForm/MovieForm";
 
@@ -18,7 +18,7 @@ export const MovieEditPage: React.FC = () => {
 
     const fetchMovie = async () => {
       try {
-        const data = await getMovieById(Number(id));
+        const data = await movieApi.getMovieById(Number(id));
         setTitle(data.title);
         setYear(data.publishingYear);
         setPosterUrl(data.posterUrl);
@@ -43,7 +43,7 @@ export const MovieEditPage: React.FC = () => {
       formData.append("publishingYear", newYear.toString());
       if (poster) formData.append("poster", poster);
 
-      await updateMovie(Number(id), formData);
+      await movieApi.updateMovie(Number(id), formData);
       navigate("/movies");
     } catch (err) {
       console.error(err);

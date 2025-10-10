@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { deleteMovie, getMovies } from "../../../services/movies";
 import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
 import { MovieList } from "../../organisms/MovieList/MovieList";
-import { authApi } from "../../../services";
+import { authApi, movieApi } from "../../../services";
 
 export const MovieListPage: React.FC = () => {
   const [movies, setMovies] = useState<any[]>([]);
@@ -12,7 +11,8 @@ export const MovieListPage: React.FC = () => {
   useEffect(() => {
     const fetchMovies = async () => {
       try {
-        const data = await getMovies();
+        const data = await movieApi.getMovies();
+
         setMovies(data);
       } catch (err) {
         console.error(err);
@@ -23,7 +23,7 @@ export const MovieListPage: React.FC = () => {
 
   const handleEdit = (id: string) => navigate(`/movies/${id}/edit`);
   const handleDelete = async (id: string) => {
-    await deleteMovie(Number(id));
+    await movieApi.deleteMovie(Number(id));
     setMovies((prev) => prev.filter((m) => m.id !== Number(id)));
   };
 
