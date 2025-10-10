@@ -1,9 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { DashboardTemplate } from "../../templates/DashboardTemplate/DashboardTemplate";
-
-// Replace with your API call function
-const API_URL = "http://localhost:3000";
+import { movieApi } from "../../../services";
 
 export const MovieCreatePage: React.FC = () => {
   const navigate = useNavigate();
@@ -18,28 +16,9 @@ export const MovieCreatePage: React.FC = () => {
 
     setLoading(true);
     try {
-      const formData = new FormData();
-      formData.append("title", title);
-      formData.append("publishingYear", Number(year));
-      formData.append("poster", poster);
-
-      const token = localStorage.getItem("token");
-      const res = await fetch(`${API_URL}/movies`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
-      });
-
-      if (!res.ok) {
-        const text = await res.text();
-        throw new Error(text);
-      }
-
-      const movie = await res.json();
+      const movie = await movieApi.createMovie(title, Number(year), poster);
       console.log("Movie created:", movie);
-      navigate("/movies"); // go back to movie list
+      navigate("/movies");
     } catch (err) {
       console.error(err);
       alert("Error creating movie");
