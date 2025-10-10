@@ -7,11 +7,16 @@ import {
   Delete,
   UseGuards,
   Put,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { diskStorage } from 'multer';
 import { MovieService } from './movie.service';
 import { CreateMovieDto } from './dto/create-movie.dto';
 import { UpdateMovieDto } from './dto/update-movie.dto';
 import { JwtAuthGuard } from 'src/auth/jwt-auth.guard';
+import { extname } from 'path';
 
 @Controller('movies')
 export class MovieController {
@@ -19,8 +24,29 @@ export class MovieController {
 
   @UseGuards(JwtAuthGuard)
   @Post()
-  create(@Body() createMovieDto: CreateMovieDto) {
-    return this.movieService.create(createMovieDto);
+  @UseInterceptors(
+    FileInterceptor('poster', {
+      storage: diskStorage({
+        destination: './uploads/movies',
+        filename: (req, file, callback) => {
+          const uniqueSuffix =
+            Date.now() + '-' + Math.round(Math.random() * 1e9);
+          const ext = extname(file.originalname);
+          callback(null, `${file.fieldname}-${uniqueSuffix}${ext}`);
+        },
+      }),
+    }),
+  )
+  async create(
+    @UploadedFile() file: Express.Multer.File,
+    @Body() createMovieDto: CreateMovieDto,
+  ) {
+    const posterPath = file ? `/uploads/movies/${file.filename}` : undefined;
+    return this.movieService.create({
+      ...createMovieDto,
+      publishingYear: Number(createMovieDto.publishingYear),
+      poster: posterPath,
+    });
   }
 
   @UseGuards(JwtAuthGuard)

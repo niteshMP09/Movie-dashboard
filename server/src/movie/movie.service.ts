@@ -10,10 +10,14 @@ export class MovieService {
   create(data: CreateMovieDto) {
     return this.prisma.movie.create({ data: { ...data } });
   }
-  findAll() {
-    return this.prisma.movie.findMany();
+  async findAll() {
+    const movies = await this.prisma.movie.findMany();
+    return movies.map((m) => ({
+      ...m,
+      posterUrl: m.poster ? `http://localhost:3000${m.poster}` : undefined,
+      year: m.publishingYear, // map publishingYear to year for frontend
+    }));
   }
-
   findOne(id: number) {
     return this.prisma.movie.findUnique({ where: { id } });
   }

@@ -17,8 +17,9 @@ model Movie {
   id             Int      @id @default(autoincrement())
   title          String
   publishingYear Int
-  poster         String   // store image URL or path
+  poster         String?   // optional now
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }
+
 
