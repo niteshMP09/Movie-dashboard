@@ -112,28 +112,6 @@ movie-backend/
 
 ---
 
-🧩 Database Models (Prisma)
-
-Before running the project, ensure you have the following:
-
-```
-model User {
-  id       Int    @id @default(autoincrement())
-  email    String @unique
-  password String
-}
-
-model Movie {
-  id             Int      @id @default(autoincrement())
-  title          String
-  publishingYear Int
-  poster         String?
-}
-
-```
-
----
-
 ## ⚙️ Environment Variables
 
 Create .env files in both frontend and backend folders.
@@ -216,6 +194,15 @@ Optional: Supports pagination, responsive design, and AWS deployment.
 
 ---
 
+## Test login
+
+For quick testing, you can sign in with the pre-seeded account:
+
+- Email: `test@example.com`
+- Password: `strongpassword123`
+
+## If you don’t see this user, run the database seed and restart the server.
+
 ## App Overview
 
 ## ![App Screenshots](./assets//loginPage.png)
@@ -224,7 +211,7 @@ Optional: Supports pagination, responsive design, and AWS deployment.
 
 ## Working Interactive Demo
 
-![App Demo](/public/newsPage.gif)
+![App Demo](./assets/dashboard.gif)
 
 ```
 

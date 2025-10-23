@@ -5,8 +5,9 @@
   "main": "index.js",
   "scripts": {
     "dev:client": "pnpm --filter client dev",
-    "dev:server": "pnpm --filter server start:dev",
-    "build:prisma": "pnpm --filter api prisma:build",
+    "dev:server": "pnpm --filter server prisma db seed && pnpm --filter server start:dev",
+    "build:prisma": "pnpm --filter server prisma:build",
+    "seed": "pnpm --filter server seed",
     "dev": "pnpm -r run dev"
   },
   "workspaces": [
