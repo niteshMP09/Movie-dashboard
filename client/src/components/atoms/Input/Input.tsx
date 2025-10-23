@@ -30,7 +30,7 @@ export function Input({
         onChange={onChange}
         placeholder={placeholder}
         accept={isFile ? "image/*" : undefined}
-        className={`rounded-md px-4 py-2 outline-none transition
+        className={`rounded-md px-4 py-2 outline-none transition bg-[#224957]
           ${error ? "border border-red-500" : ""}
           ${isActive ? "border border-sky-600" : ""}
           ${

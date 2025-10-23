@@ -19,28 +19,23 @@ export function AuthForm({ onSubmit }: AuthFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <FormField
-        label="Email"
-        placeholder="Enter your email"
+        placeholder="Email"
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
-
       <FormField
-        label="Password"
-        placeholder="Enter your password"
+        placeholder="Password"
         type="password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
       />
-
       <Checkbox
         id="remember"
         label="Remember me"
         checked={remember}
         onChange={(e) => setRemember(e.target.checked)}
       />
-
       <Button type="submit" variant="primary" fullWidth>
         Login
       </Button>

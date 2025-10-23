@@ -1,3 +1,4 @@
+import { Waves } from "@/components/atoms/wave/wave";
 import { MovieList } from "@/components/organisms";
 import { DashboardTemplate } from "@/components/templates";
 import { authApi, movieApi } from "@/services";
@@ -34,6 +35,7 @@ export function MovieListPage() {
       }}
     >
       <MovieList movies={movies} onEdit={handleEdit} onDelete={handleDelete} />
+      <Waves />
     </DashboardTemplate>
   );
 }

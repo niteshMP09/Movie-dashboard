@@ -2,7 +2,7 @@ import { Input, Typography } from "@/components/atoms";
 import React from "react";
 
 interface FormFieldProps {
-  label: string;
+  label?: string;
   placeholder?: string;
   type?: string;
   value: string;
@@ -20,9 +20,11 @@ export function FormField({
 }: FormFieldProps) {
   return (
     <div className="flex flex-col gap-1">
-      <Typography variant="caption" className="text-white">
-        {label}
-      </Typography>
+      {label && (
+        <Typography variant="caption" className="text-white">
+          {label}
+        </Typography>
+      )}
       <Input
         placeholder={placeholder}
         type={type}
