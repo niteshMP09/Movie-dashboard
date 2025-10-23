@@ -1,5 +1,6 @@
 import { MovieCard } from "@/components/molecules";
 import { Typography, Button } from "@/components/atoms";
+import { useNavigate } from "react-router-dom";
 
 interface Movie {
   id: string;
@@ -12,22 +13,21 @@ interface MovieListProps {
   movies: Movie[];
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
-  onAddNew?: () => void; // handler for the empty-state button
 }
 
-export function MovieList({
-  movies,
-  onEdit,
-  onDelete,
-  onAddNew,
-}: MovieListProps) {
+export function MovieList({ movies, onEdit, onDelete }: MovieListProps) {
+  const navigate = useNavigate();
   if (!movies || movies.length === 0) {
     return (
       <div className="min-h-[calc(100vh-112px)] w-full flex flex-col items-center justify-center text-center px-4">
         <Typography variant="h2" className="mb-6">
           Your movie list is empty
         </Typography>
-        <Button variant="primary" onClick={onAddNew} className="px-6 py-2.5">
+        <Button
+          variant="primary"
+          onClick={() => navigate("/movies/create")}
+          className="px-6 py-2.5"
+        >
           Add a new movie
         </Button>
       </div>

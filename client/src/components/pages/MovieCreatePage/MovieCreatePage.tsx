@@ -1,4 +1,5 @@
 import { Button, Input } from "@/components/atoms";
+import { PosterDropzone } from "@/components/atoms/PosterDropzone/PosterDropzone";
 import { FormField } from "@/components/molecules";
 import { DashboardTemplate } from "@/components/templates";
 import { movieApi } from "@/services";
@@ -16,7 +17,7 @@ export function MovieCreatePage() {
     year?: string;
     poster?: string;
   }>({});
-
+  const [preview, setPreview] = useState<string | null>(null);
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -46,6 +47,11 @@ export function MovieCreatePage() {
     }
   };
 
+  const onPosterChange = (file: File | null) => {
+    setPoster(file);
+    setPreview(file ? URL.createObjectURL(file) : null);
+  };
+
   return (
     <DashboardTemplate
       onLogout={() => {
@@ -53,36 +59,51 @@ export function MovieCreatePage() {
         navigate("/");
       }}
     >
-      <div className="max-w-md mx-auto mt-10 p-6 bg-[#0f2027] rounded shadow">
-        <h2 className="text-xl font-bold mb-4 text-white">Create Movie</h2>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <FormField
-            label="Title"
-            placeholder="Enter movie title"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            error={errors.title}
-          />
-          <FormField
-            label="Publishing Year"
-            placeholder="Enter year"
-            type="number"
-            value={year}
-            onChange={(e) => setYear(e.target.value)}
-            error={errors.year}
-          />
-          <Input
-            label="Poster"
-            type="file"
-            onChange={(e) => setPoster(e.target.files?.[0] || null)}
+      <div className="px-6 py-10">
+        <h1 className="text-2xl sm:text-3xl font-semibold text-white mb-16 md:ml-20">
+          Create a new movie
+        </h1>
+
+        <form
+          onSubmit={handleSubmit}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start"
+        >
+          <PosterDropzone
+            preview={preview}
+            onFileSelect={onPosterChange}
             error={errors.poster}
           />
-          <Button
-            type="submit"
-            className="bg-blue-600 text-white p-2 rounded mt-2"
-          >
-            {loading ? "Uploading..." : "Create Movie"}
-          </Button>
+          <div className="max-w-md w-full">
+            <FormField
+              placeholder="Title"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              error={errors.title}
+            />
+            <div className="mt-4">
+              <FormField
+                placeholder="Publishing year"
+                type="number"
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+                error={errors.year}
+              />
+            </div>
+
+            <div className="mt-6 flex items-center gap-3">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => navigate("/movies")}
+                className="px-5 py-2"
+              >
+                Cancel
+              </Button>
+              <Button type="submit" variant="primary" className="px-5 py-2">
+                {loading ? "Submitting..." : "Submit"}
+              </Button>
+            </div>
+          </div>
         </form>
       </div>
     </DashboardTemplate>
