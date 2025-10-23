@@ -218,7 +218,9 @@ Optional: Supports pagination, responsive design, and AWS deployment.
 
 ## App Overview
 
-## ![App Screenshots](/public/newsPage.png)
+## ![App Screenshots](./assets//loginPage.png)
+
+## ![App Screenshots](./assets//dashboard.png)
 
 ## Working Interactive Demo
 
