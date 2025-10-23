@@ -144,7 +144,7 @@ Frontend (movie-frontend/.env)
 
 ```env
 
-VITE_API_BASE_URL=http://localhost:5000
+VITE_API_BASE_URL=http://localhost:3000
 ```
 
 Backend (movie-backend/.env)
@@ -152,7 +152,8 @@ Backend (movie-backend/.env)
 ```env
 DATABASE_URL=postgresql://postgres:password@localhost:5432/moviedb
 JWT_SECRET=your_jwt_secret
-PORT=5000
+JWT_EXPIRES_IN=
+PORT=3000
 
 ```
 
@@ -160,20 +161,46 @@ PORT=5000
 
 ## 🚀 Run the Application
 
-### Install Dependencies
+### 1 Install Dependencies
 
 ```bash
 npm install
 ```
 
-### Run with Docker
+### 2 Run with Docker
 
 ```bash
-docker-compose up --build
+docker-compose up
+```
+
+### 3 Install dependencies
+
+At the root of the project:
+
+```bash
+pnpm run build:prisma
+
+```
+
+### 3 Run manually with pnpm workspaces
+
+We will start the backend and frontend in this step individually
+
+Start backend:
+
+```bash
+pnpm --filter server start:dev
+```
+
+Start frontend:
+
+```bash
+pnpm --filter client dev
 ```
 
 App will be running at:  
-👉 Frontend: `http://localhost:3005`
+👉 Frontend: `http://localhost:5173`  
+👉 Backend: `http://localhost:3000`
 
 ---
 

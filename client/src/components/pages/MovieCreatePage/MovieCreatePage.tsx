@@ -1,5 +1,6 @@
 import { Button, Input } from "@/components/atoms";
 import { PosterDropzone } from "@/components/atoms/PosterDropzone/PosterDropzone";
+import { Waves } from "@/components/atoms/wave/wave";
 import { FormField } from "@/components/molecules";
 import { DashboardTemplate } from "@/components/templates";
 import { movieApi } from "@/services";
@@ -106,6 +107,7 @@ export function MovieCreatePage() {
           </div>
         </form>
       </div>
+      <Waves />
     </DashboardTemplate>
   );
 }

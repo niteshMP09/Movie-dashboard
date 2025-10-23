@@ -1,3 +1,4 @@
+import { Waves } from "@/components/atoms/wave/wave";
 import { MovieForm } from "@/components/organisms";
 import { DashboardTemplate } from "@/components/templates";
 import { movieApi } from "@/services";
@@ -60,6 +61,7 @@ export function MovieEditPage() {
         initialPoster={posterUrl}
         onSubmit={handleSubmit}
       />
+      <Waves />
     </DashboardTemplate>
   );
 }
